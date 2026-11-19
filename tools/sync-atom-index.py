@@ -400,8 +400,14 @@ def rebuild_index(memory_dir: Path, claude_root: Path,
 
     兩條界線：
     - **只對掃過的範圍下刪除結論**：path 落在本趟掃描根之外的條目原樣保留。
-    - **不改 scope**：既有條目沿用原值，只有新條目由 path 推導。scope 回正是
-      `--fix-scope-from-path` 的職責，兩件事混在一起會讓副本上的一次重建把全庫標錯層。
+    - **scope 不靠層別猜測改寫**：既有條目沿用原值，只有新條目由 path 推導。
+      例外是「卡片檔頭 `- Scope:` 與 path 推導一致、只有舊索引不同」——兩個獨立來源同意，
+      舊索引是離群值（早期寫入端缺省 global 留下的），沿用它會讓重建後永遠帶著 scope_drift。
+      副本（非預設根、層別被猜成 shared）上的 global 卡檔頭寫 global，與推導不一致 → 照舊沿用，
+      不會把全庫標錯層；其餘 scope 回正仍是 `--fix-scope-from-path` 的職責。
+
+    depends 以檔頭為準（有 `- Depends:` 行就登），沒有行的沿用舊索引——與 --sync-depends 同一語意，
+    否則重建會把依賴整欄丟掉、重建完就報 depends_drift。
 
     last_used 不在 .md 裡，從舊索引沿用。回傳各段筆數。
     """
@@ -429,12 +435,17 @@ def rebuild_index(memory_dir: Path, claude_root: Path,
     atoms: List[Dict] = list(kept)
     for rel_path, af in atoms_by_path.items():
         old_entry = prev.get(af.name) or {}
+        derived = scope_from_index_path(rel_path, layer)
+        scope = derived if af.scope == derived else (old_entry.get("scope") or derived)
         entry: Dict = {
             "name": af.name,
             "path": rel_path,
             "triggers": dedup_triggers(af.triggers),
-            "scope": old_entry.get("scope") or scope_from_index_path(rel_path, layer),
+            "scope": scope,
         }
+        deps = af.depends if af.depends is not None else old_entry.get("depends")
+        if isinstance(deps, list) and deps:
+            entry["depends"] = list(dict.fromkeys(deps))
         if af.related:
             entry["related"] = list(dict.fromkeys(af.related))
         if af.aka:

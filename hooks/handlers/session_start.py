@@ -260,8 +260,11 @@ def _rebuild_index_if_missing(memory_dir: Optional[Path]) -> str:
     if not json_path.exists():
         return (f"[Guardian:Index] ⚠ 索引不在且重建沒產出檔案：{(r.stderr or '').strip()[:200]}"
                 f"——trigger 注入這輪會是空的 → 手動 {manual}")
+    rebuilt, residual = _rebuild_outcome(r.stdout)
     if stale:
-        if r.returncode != 0:
+        # exit code 混了兩件事：重建本身失敗，或重建完成但還有漂移（rc 也是 1）。
+        # 後者索引已是新的、注入照常，只該浮出漂移，不能喊「重建失敗」、也不能跳過碰時間（否則每輪都判過期）。
+        if r.returncode != 0 and not rebuilt:
             return (f"[Guardian:Index] ⚠ {what}且重建失敗：{(r.stderr or '').strip()[:200]}"
                     f"——{harm} → 手動 {manual}")
         # 內容沒變時重建工具可能不改寫檔案：碰一下時間，否則同一張卡每次開 session 都判過期
@@ -279,7 +282,29 @@ def _rebuild_index_if_missing(memory_dir: Optional[Path]) -> str:
     except (OSError, ValueError):
         count = ""
     mirror = "" if md_path.exists() else f"；⚠ _ATOM_INDEX.md 仍不在 → 手動 {manual}"
-    return f"[Guardian:Index] {what} → 已從磁碟重建（{memory_dir}）{count}{mirror}。"
+    drift = ""
+    if residual:
+        check = f'python ~/.claude/tools/sync-atom-index.py --memory-dir "{memory_dir}"'
+        drift = f"；⚠ 重建後仍有漂移（{residual}）→ 查 {check}"
+    return f"[Guardian:Index] {what} → 已從磁碟重建（{memory_dir}）{count}{mirror}{drift}。"
+
+
+def _rebuild_outcome(stdout: str) -> "tuple[bool, str]":
+    """讀 sync-atom-index --rebuild 的 JSON 輸出 → (重建有沒有做完, 殘留漂移摘要)。
+
+    重建做完與否看 actions 有沒有 "index rebuilt"——exit code 對「做完但有漂移」也是 1。
+    讀不到 JSON（崩潰、traceback）→ (False, "")，交給呼叫端照 exit code 判失敗。"""
+    import json as _json
+    try:
+        out = _json.loads(stdout or "")
+    except ValueError:
+        return False, ""
+    if not isinstance(out, dict):
+        return False, ""
+    rebuilt = any("index rebuilt" in str(a) for a in out.get("actions") or [])
+    drift = out.get("drift") or {}
+    parts = [f"{k} {len(v)} 筆" for k, v in drift.items() if isinstance(v, list) and v]
+    return rebuilt, "、".join(parts)
 
 
 def _regenerate_role_filtered_memory_index(

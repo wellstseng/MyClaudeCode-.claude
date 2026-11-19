@@ -5,7 +5,7 @@
 2. `- Aka:` 舊檔名解析得到現名：改名者只動自己那一顆，連進來的舊連結不必改。
 3. 舊索引（沒有 related 欄）退回讀檔解析 `- Related:`，行為與改動前相同。
 4. 加法相容：索引 schema 不升版；sync 把 Related/Aka 寫進索引、內容一致就不重寫。
-5. --rebuild 的刪除界線：只清「掃描根底下、檔案真的不存在」的條目；不改既有 scope；冪等。
+5. --rebuild 的刪除界線：只清「掃描根底下、檔案真的不存在」的條目；既有 scope 不靠層別猜測改寫（檔頭與路徑推導一致時才回正）；depends 隨檔頭；冪等。
 """
 
 from __future__ import annotations
@@ -227,6 +227,26 @@ def test_rebuild_does_not_restamp_scope_and_is_idempotent(tmp_path):
     assert entry["scope"] == "global"          # 未被重推成 shared
     assert entry["last_used"] == "2026-09-01"  # 不在 .md 裡的欄位沿用
     assert _rebuild(mem) == first              # 冪等
+
+
+def test_rebuild_restores_scope_when_header_and_path_agree(tmp_path):
+    """非預設根推導為 shared；檔頭也寫 shared → 舊索引的 global 是離群值，重建回正（否則重建後永遠 scope_drift）。"""
+    mem = _tree(tmp_path, {"a": _atom("a").replace("- Scope: global", "- Scope: shared")})
+    _write_index(mem, [{"name": "a", "path": "memory/a.md", "triggers": ["alpha"], "scope": "global"}])
+    assert _rebuild(mem)["atoms"][0]["scope"] == "shared"
+    claude_root = mem.parent
+    rep = SYNC.detect_drift(SYNC.scan_atom_files(mem, claude_root), SYNC.load_index_rows(mem), claude_root)
+    assert not rep.has_drift(), rep.to_dict()
+
+
+def test_rebuild_keeps_depends_from_header(tmp_path):
+    """重建若不登 depends，有 `- Depends:` 行的卡重建完就報 depends_drift。"""
+    text = _atom("a").replace("- Trigger: alpha", "- Trigger: alpha\n- Depends: path:tools/x.py")
+    mem = _tree(tmp_path, {"a": text})
+    assert _rebuild(mem)["atoms"][0]["depends"] == ["path:tools/x.py"]
+    claude_root = mem.parent
+    rep = SYNC.detect_drift(SYNC.scan_atom_files(mem, claude_root), SYNC.load_index_rows(mem), claude_root)
+    assert not rep.depends_drift, rep.to_dict()
 
 
 def test_rebuild_carries_unknown_top_level_keys(tmp_path):

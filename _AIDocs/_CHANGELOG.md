@@ -4,6 +4,10 @@
 > 每條僅留「標題 + 一句摘要」。實作細節見 `DevHistory/`（各主題演進檔）。
 
 ---
+## 2026-11-19 專案索引重建後不再永久 scope_drift；「重建完但有漂移」不再被報成重建失敗
+- **根因**：寫入沒錯在比對。WendyAgent 索引在 10/05 初始匯入時 431 筆整批登成 `global`（早期寫入端缺省 global），而 `--rebuild` 刻意沿用舊 scope，錯值每次重建都被保留，結果是 434 筆檔頭寫 `shared`、索引寫 `global`，exit 1；SessionStart 拿 exit code 判失敗，所以每輪都報「索引過期且重建失敗」，又因此跳過碰時間，下一輪還是判過期。
+- **做法**：`tools/sync-atom-index.py` `rebuild_index` 遇到「檔頭 `- Scope:` 與路徑推導一致、只有舊索引不同」時採用推導值；副本上檔頭寫 global 的卡照舊沿用，不會整庫標錯層。重建也把 `- Depends:` 帶進索引，原本重建會整欄丟掉。`hooks/handlers/session_start.py` 讀工具輸出 JSON 的 actions 判斷重建有沒有做完：做完就算成功並碰時間，殘留的漂移另起一行 ⚠ 浮出。
+- **驗證**：WendyAgent 重建後 464 筆全 shared、`has_drift=false`、rc 0，重跑冪等。新增 4 案（`verify_link_graph_and_aka.py` 2、`verify_vcs_ignore_derived.py` 2），在舊碼上全紅、新碼上全綠。`hooks/verify`＋`lib/verify` 全組 4,626 綠，1 紅是本機 USER.md 缺「直上版控」契約行，與本修無關。
 ## 2026-11-10 ai_skills 連結進來的 skill 不進版控、不算進 skill 計數
 - **做法**：`.gitignore` 排除 `ai_skills/install.py` 接進 `skills/` 的 13 個本機連結（mailbox 正本在本 repo，不排）；`tools/skill-index.py` `scan_skills` 與 SessionStart 計數防呆略過 symlink／junction 資料夾，避免有接跟沒接的機器互報 drift、或把本機 skill 寫進進版控的 `_skill_index.json`。
 - **驗證**：`verify_skill_index.py` 9 綠（新增連結不計入一案）；`skill-index.py --check` 在接了 discord 的本機回 33 無 drift；全 repo 歷史（含 origin）查過沒有 commit 過任何 ai_skills 連結。

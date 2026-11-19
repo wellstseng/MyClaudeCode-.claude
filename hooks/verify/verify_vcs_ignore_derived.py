@@ -188,6 +188,40 @@ def test_stale_rebuild_failure_is_loud(tmp_path, monkeypatch):
     assert "⚠" in msg and "索引過期" in msg and "不會被注入" in msg and "--rebuild" in msg, msg
 
 
+def test_stale_rebuild_done_with_residual_drift_is_not_a_failure(tmp_path, monkeypatch):
+    """重建做完但還有漂移時 exit code 也是 1：只能浮出漂移，不能喊「重建失敗」，且要碰時間免得每輪都判過期。"""
+    mem = _mem(tmp_path)
+    _atom(mem / "shared", "a")
+    ss._rebuild_index_if_missing(mem)
+    _age(mem / INDEX_JSON, 60)
+    _atom(mem / "shared", "b")
+    out = json.dumps({"actions": ["index rebuilt from disk: {'scanned': 2}"],
+                      "drift": {"scope_drift": [{"atom": "a"}], "orphan_index": [], "has_drift": True}})
+    monkeypatch.setattr(subprocess, "run",
+                        lambda *_a, **_k: subprocess.CompletedProcess([], 1, out, ""))
+    msg = ss._rebuild_index_if_missing(mem)
+    assert "重建失敗" not in msg and "已從磁碟重建" in msg, msg
+    assert "重建後仍有漂移" in msg and "scope_drift 1 筆" in msg and "orphan_index" not in msg, msg
+    monkeypatch.setattr(subprocess, "run", _boom)
+    assert ss._rebuild_index_if_missing(mem) == ""   # 碰過時間：下一輪不再判過期
+
+
+def test_stale_rebuild_repairs_index_scope_left_global_by_old_writer(tmp_path):
+    """早期寫入端把專案卡登成 global：檔頭 shared 與路徑推導一致，重建要回正，重建後零漂移、零告警。"""
+    mem = _mem(tmp_path)
+    _atom(mem / "shared", "a")
+    (mem / INDEX_JSON).write_text(json.dumps({"version": "1.0", "atoms": [
+        {"name": "a", "path": "memory/shared/a.md", "triggers": ["a", "t-a"], "scope": "global"}]}),
+        encoding="utf-8", newline="\n")
+    ss._rebuild_index_if_missing(mem)   # 只缺 mirror → 就地重生，scope 不動
+    _age(mem / INDEX_JSON, 60)
+    _atom(mem / "shared", "b")
+    msg = ss._rebuild_index_if_missing(mem)
+    assert "已從磁碟重建" in msg and "⚠" not in msg, msg
+    scopes = {a["name"]: a["scope"] for a in json.loads((mem / INDEX_JSON).read_text(encoding="utf-8"))["atoms"]}
+    assert scopes == {"a": "shared", "b": "shared"}, scopes
+
+
 # ─── 4-5. git ────────────────────────────────────────────────────────────────
 
 
