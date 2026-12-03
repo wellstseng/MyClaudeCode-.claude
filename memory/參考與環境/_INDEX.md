@@ -6,6 +6,7 @@
 
 | Atom | 說明 |
 |------|------|
+| amule-本機監聽埠-29693-與-low-id-需手動埠轉發 | aMule 本機監聽埠 29693 與 Low-ID 需手動埠轉發 |
 | catclaw-agent-routing-boundaries | catclaw-agent-routing-boundaries |
 | experience-vmlx-gemma4-abliterated | vMLX × Gemma 4 31B Abliterated 本地化嘗試（暫停） |
 | hot-topics | 監控清單（Hot Topics） |

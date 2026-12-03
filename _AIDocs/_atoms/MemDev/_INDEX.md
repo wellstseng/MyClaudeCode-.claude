@@ -27,6 +27,6 @@
 | 寫碼守門閘 | 23 | `_AIDocs/_atoms/MemDev/寫碼守門閘/_INDEX.md` |
 | 擋訊息與放行判定 | 17 | `_AIDocs/_atoms/MemDev/擋訊息與放行判定/_INDEX.md` |
 | 收尾閘與收據 | 15 | `_AIDocs/_atoms/MemDev/收尾閘與收據/_INDEX.md` |
-| 架構決策與規則檔 | 18 | `_AIDocs/_atoms/MemDev/架構決策與規則檔/_INDEX.md` |
+| 架構決策與規則檔 | 19 | `_AIDocs/_atoms/MemDev/架構決策與規則檔/_INDEX.md` |
 | 檢索排序與注入量測 | 19 | `_AIDocs/_atoms/MemDev/檢索排序與注入量測/_INDEX.md` |
 | 測試框架與探針 | 15 | `_AIDocs/_atoms/MemDev/測試框架與探針/_INDEX.md` |

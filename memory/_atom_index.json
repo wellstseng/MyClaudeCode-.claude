@@ -15908,6 +15908,48 @@
         "差量再匯入"
       ],
       "scope": "global"
+    },
+    {
+      "name": "macos-35mm-插孔插四極線被當耳機麥克風-誤觸-siri-與輸入被切走",
+      "path": "memory/OS-macOS/macos-35mm-插孔插四極線被當耳機麥克風-誤觸-siri-與輸入被切走.md",
+      "triggers": [
+        "3.5mm 插孔",
+        "Siri 自己跳出來",
+        "Siri 自動呼叫",
+        "耳機麥克風",
+        "四極線",
+        "3 極線",
+        "TRRS",
+        "預設輸入 外接麥克風",
+        "音源線"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "amule-本機監聽埠-29693-與-low-id-需手動埠轉發",
+      "path": "memory/參考與環境/amule-本機監聽埠-29693-與-low-id-需手動埠轉發.md",
+      "triggers": [
+        "aMule",
+        "Low-ID",
+        "ed2k",
+        "29693",
+        "埠轉發",
+        "port forwarding"
+      ],
+      "scope": "global"
+    },
+    {
+      "name": "user-帳號md-是-usermd-的正本-usermd-不進版控且需含例外直上版控行",
+      "path": "_AIDocs/_atoms/MemDev/架構決策與規則檔/user-帳號md-是-usermd-的正本-usermd-不進版控且需含例外直上版控行.md",
+      "triggers": [
+        "USER.md",
+        "USER-帳號.md",
+        "USER 正本",
+        "SessionStart 警告",
+        "例外 直上版控",
+        "USER.md 不進版控"
+      ],
+      "scope": "global"
     }
   ]
 }

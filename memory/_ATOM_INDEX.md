@@ -821,3 +821,6 @@
 | playwright瀏覽器下載會轉址到storage-googleapis-可達性要對真實網址http試抓跟轉址-只測443會誤判-內建逾時連上才起算 | memory/驗證與實證/網路/playwright瀏覽器下載會轉址到storage-googleapis-可達性要對真實網址http試抓跟轉址-只測443會誤判-內建逾時連上才起算.md | playwright install, Chrome for Testing, Chromium 下載卡住, postinstall 卡住, storage.googleapis.com, PLAYWRIGHT_DOWNLOAD_HOST, 網路可達性探測, 公司網路擋下載 | global |  |
 | 搬動專案資料夾後要一起改的六處-登記表與向量分層-對話資料夾-專案鍵-連結-排程-常駐程序-舊路徑留相容連結 | memory/CC與原子記憶契約/搬動專案資料夾後要一起改的六處-登記表與向量分層-對話資料夾-專案鍵-連結-排程-常駐程序-舊路徑留相容連結.md | 搬專案資料夾, 專案改名, 專案路徑變了, project-registry, 向量分層, resume 找不到 session, 換目錄, 相容連結 | global |  |
 | 批次匯入外部記憶成專案層atom的踩坑-要有memorymd才被發現-保留信心等級走write-raw-trigger不能有逗號 | memory/CC與原子記憶契約/批次匯入外部記憶成專案層atom的踩坑-要有memorymd才被發現-保留信心等級走write-raw-trigger不能有逗號.md | 批次匯入 atom, 專案記憶匯入, 外部記憶遷移, tool:migrate, MEMORY.md 發現, trigger 逗號, scope_drift, 差量再匯入 | global |  |
+| macos-35mm-插孔插四極線被當耳機麥克風-誤觸-siri-與輸入被切走 | memory/OS-macOS/macos-35mm-插孔插四極線被當耳機麥克風-誤觸-siri-與輸入被切走.md | 3.5mm 插孔, Siri 自己跳出來, Siri 自動呼叫, 耳機麥克風, 四極線, 3 極線, TRRS, 預設輸入 外接麥克風, 音源線 | global |  |
+| amule-本機監聽埠-29693-與-low-id-需手動埠轉發 | memory/參考與環境/amule-本機監聽埠-29693-與-low-id-需手動埠轉發.md | aMule, Low-ID, ed2k, 29693, 埠轉發, port forwarding | global |  |
+| user-帳號md-是-usermd-的正本-usermd-不進版控且需含例外直上版控行 | _AIDocs/_atoms/MemDev/架構決策與規則檔/user-帳號md-是-usermd-的正本-usermd-不進版控且需含例外直上版控行.md | USER.md, USER-帳號.md, USER 正本, SessionStart 警告, 例外 直上版控, USER.md 不進版控 | global |  |

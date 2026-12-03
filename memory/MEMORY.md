@@ -15,10 +15,10 @@
 | 行為契約 | 19 | `memory/行為契約/_INDEX.md` |
 | CC與原子記憶契約 | 79 | `memory/CC與原子記憶契約/_INDEX.md` |
 | Failures | 90 | `memory/Failures/_INDEX.md` |
-| OS-macOS | 4 | `memory/OS-macOS/_INDEX.md` |
+| OS-macOS | 5 | `memory/OS-macOS/_INDEX.md` |
 | lua | 3 | `memory/lua/_INDEX.md` |
 | 協作 | 6 | `memory/協作/_INDEX.md` |
-| 參考與環境 | 8 | `memory/參考與環境/_INDEX.md` |
+| 參考與環境 | 9 | `memory/參考與環境/_INDEX.md` |
 | 遊戲專案 | 9 | `memory/遊戲專案/_INDEX.md` |
 
 > 本地範疇（僅 ~/.claude 注入）Lv1 根索引見 `_local_catalog.md`，深層 drill 各層 `_INDEX.md`。
