@@ -4,6 +4,9 @@
 > 每條僅留「標題 + 一句摘要」。實作細節見 `DevHistory/`（各主題演進檔）。
 
 ---
+## 2026-12-12 拔除 Obsidian 同步 hook，Obsidian 相關記憶退役
+- **做法**：使用者已停用 Obsidian，`settings.json` 移除 PostToolUse `obsidian-sync.py` 掛載並刪掉該檔（它寫死 Windows vault 路徑，在 Mac 上無效）；純 Obsidian 的記憶卡退役或改由「Obsidian 已停用」卡取代，現行程式仍寫入 WellsDB 的卡保留。
+- **驗證**：`settings.json` 解析正常、全 repo 已無 `obsidian-sync` 引用；健檢錯誤 0、死連結 0，索引 `--check` 全域與 WendyAgent 皆無漂移。
 ## 2026-11-19 專案索引重建後不再永久 scope_drift；「重建完但有漂移」不再被報成重建失敗
 - **根因**：寫入沒錯在比對。WendyAgent 索引在 10/05 初始匯入時 431 筆整批登成 `global`（早期寫入端缺省 global），而 `--rebuild` 刻意沿用舊 scope，錯值每次重建都被保留，結果是 434 筆檔頭寫 `shared`、索引寫 `global`，exit 1；SessionStart 拿 exit code 判失敗，所以每輪都報「索引過期且重建失敗」，又因此跳過碰時間，下一輪還是判過期。
 - **做法**：`tools/sync-atom-index.py` `rebuild_index` 遇到「檔頭 `- Scope:` 與路徑推導一致、只有舊索引不同」時採用推導值；副本上檔頭寫 global 的卡照舊沿用，不會整庫標錯層。重建也把 `- Depends:` 帶進索引，原本重建會整欄丟掉。`hooks/handlers/session_start.py` 讀工具輸出 JSON 的 actions 判斷重建有沒有做完：做完就算成功並碰時間，殘留的漂移另起一行 ⚠ 浮出。
