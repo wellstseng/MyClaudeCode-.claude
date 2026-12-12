@@ -10171,7 +10171,7 @@
       ],
       "scope": "global",
       "depends": [
-        "path:~/.claude/tools/second-opinion/run.py",
+        "path:~/.claude/skills/codex/scripts/codex-run.py",
         "path:~/.claude/tools/replay-guard.py"
       ]
     },
@@ -15950,6 +15950,24 @@
         "USER.md 不進版控"
       ],
       "scope": "global"
+    },
+    {
+      "name": "atom-heal本地小模型修死連結常改指不相干的卡甚至指回自己-套用後要看diff-找不到正主就刪連結-連到封存區的也算死連結",
+      "path": "_AIDocs/_atoms/MemDev/atom工具與索引/atom-heal本地小模型修死連結常改指不相干的卡甚至指回自己-套用後要看diff-找不到正主就刪連結-連到封存區的也算死連結.md",
+      "triggers": [
+        "atom-heal",
+        "broken_refs",
+        "死連結",
+        "L2 自癒",
+        "fixed:true",
+        "_distant",
+        "repoint",
+        "Related 修復"
+      ],
+      "scope": "global",
+      "related": [
+        "atom-edit-meta與atom-heal對專案層atom的缺口與繞法"
+      ]
     }
   ]
 }

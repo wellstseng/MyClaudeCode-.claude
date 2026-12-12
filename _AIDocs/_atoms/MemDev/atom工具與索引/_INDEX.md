@@ -7,6 +7,7 @@
 | Atom | 說明 |
 |------|------|
 | atom-edit-meta與atom-heal對專案層atom的缺口與繞法 | atom-edit-meta與atom-heal對專案層atom的缺口與繞法 |
+| atom-heal本地小模型修死連結常改指不相干的卡甚至指回自己-套用後要看diff-找不到正主就刪連結-連到封存區的也算死連結 | atom-heal本地小模型修死連結常改指不相干的卡甚至指回自己-套用後要看diff-找不到正主就刪連結-連到封存區的也算死連結 |
 | atom-move-v5-sot-correct-化與半遷移工具辨識 | atom-move V5 SoT-correct 化與半遷移工具辨識 |
 | atom-set-realm搬回core的卡會被收割的realm自動搬移再搬回local-要改realm先查自動分類判法否則白搬 | atom-set-realm搬回core的卡會被收割的realm自動搬移再搬回local-要改realm先查自動分類判法否則白搬 |
 | atom-table-support | atom_write 知識區表格/程式碼 fence block 渲染用法（dogfood） |

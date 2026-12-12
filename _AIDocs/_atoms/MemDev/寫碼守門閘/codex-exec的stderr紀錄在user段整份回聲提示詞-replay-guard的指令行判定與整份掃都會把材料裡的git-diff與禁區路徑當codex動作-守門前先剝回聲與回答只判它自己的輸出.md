@@ -7,7 +7,7 @@
 - Confidence: [臨]
 - Trigger: codex exec stderr, 提示詞回聲, replay-guard post, command_lines, 無指令行但整份紀錄命中, _AIDocs/_atoms 命中, git diff 命中, strip_prompt_echo
 - Created-at: 2026-10-21
-- Depends: path:~/.claude/tools/second-opinion/run.py, path:~/.claude/tools/replay-guard.py
+- Depends: path:~/.claude/skills/codex/scripts/codex-run.py, path:~/.claude/tools/replay-guard.py
 
 ## 知識
 

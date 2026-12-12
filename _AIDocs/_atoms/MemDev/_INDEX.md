@@ -19,7 +19,7 @@
 | 子層 | atom 數 | 深入 |
 |------|---------|------|
 | HUD與dashboard | 7 | `_AIDocs/_atoms/MemDev/HUD與dashboard/_INDEX.md` |
-| atom工具與索引 | 31 | `_AIDocs/_atoms/MemDev/atom工具與索引/_INDEX.md` |
+| atom工具與索引 | 32 | `_AIDocs/_atoms/MemDev/atom工具與索引/_INDEX.md` |
 | hook與MCP執行期 | 17 | `_AIDocs/_atoms/MemDev/hook與MCP執行期/_INDEX.md` |
 | v6總控台 | 3 | `_AIDocs/_atoms/MemDev/v6總控台/_INDEX.md` |
 | vcs-sync與版控 | 10 | `_AIDocs/_atoms/MemDev/vcs-sync與版控/_INDEX.md` |

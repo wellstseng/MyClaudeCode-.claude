@@ -5,7 +5,7 @@
 - Trigger: unity-mcp, Unity重編, Unity recompile, refresh_unity, AssetDatabase.Refresh, Unity自動化, batchmode, Unity MCP
 - Last-used: 2026-04-23
 - Confirmations: 2
-- Related: toolchain, project-ecosystem, unity-mcp-setup (_AIDocs/Tools)
+- Related: toolchain, project-ecosystem
 - Source: commit:5887d1a 2026-04-21（原對話已逾保留期）
 
 ## 知識
